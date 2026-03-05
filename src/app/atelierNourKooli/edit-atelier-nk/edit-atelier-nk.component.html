@@ -1,0 +1,53 @@
+
+
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-3">✏️ Modifier l'Atelier — <small class="text-muted">Nour Kooli</small></h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+  <form [formGroup]="atelierForm" (ngSubmit)="onSubmit()">
+
+    
+    <div class="mb-3">
+      <label class="form-label">Nom <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" formControlName="nom"
+             [ngClass]="{'is-invalid': nom?.invalid && nom?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="nom?.errors?.['required']">Le nom est obligatoire.</span>
+        <span *ngIf="nom?.errors?.['minlength']">Minimum 5 caractères requis.</span>
+      </div>
+    </div>
+
+
+    <div class="mb-3">
+      <label class="form-label">Email Formateur <span class="text-danger">*</span></label>
+      <input type="email" class="form-control" formControlName="emailFormateur"
+             [ngClass]="{'is-invalid': emailFormateur?.invalid && emailFormateur?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="emailFormateur?.errors?.['required']">L'email est obligatoire.</span>
+        <span *ngIf="emailFormateur?.errors?.['email']">Format email invalide.</span>
+      </div>
+    </div>
+
+  
+    <div class="mb-3">
+      <label class="form-label">Nombre de Participants <span class="text-danger">*</span></label>
+      <input type="number" class="form-control" formControlName="nbrParticipant"
+             [ngClass]="{'is-invalid': nbrParticipant?.invalid && nbrParticipant?.touched}">
+      <div class="invalid-feedback">
+        <span *ngIf="nbrParticipant?.errors?.['required']">Ce champ est obligatoire.</span>
+        <span *ngIf="nbrParticipant?.errors?.['min']">Doit être supérieur à 15.</span>
+      </div>
+    </div>
+
+    
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" formControlName="status" id="status">
+      <label class="form-check-label" for="status">Actif</label>
+    </div>
+
+    <button type="submit" class="btn btn-warning me-2">Mettre à jour</button>
+    <a routerLink="/list-atelier" class="btn btn-secondary">Annuler</a>
+  </form>
+</div>

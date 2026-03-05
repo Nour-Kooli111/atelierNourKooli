@@ -1,0 +1,42 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-3">🔍 Détail de l'Atelier — <small class="text-muted">Nour Kooli</small></h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="atelier" class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-borderless mb-0">
+        <tbody>
+          <tr>
+            <th scope="row" style="width:40%">ID</th>
+            <td>{{ atelier.id }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Nom</th>
+            <td>{{ atelier.nom }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Email Formateur</th>
+            <td>{{ atelier.emailFormateur }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Nbr Participants</th>
+            <td>{{ atelier.nbrParticipant }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Statut</th>
+            <td>
+              <span class="badge" [ngClass]="atelier.status ? 'bg-success' : 'bg-secondary'">
+                {{ atelier.status ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer">
+      <a [routerLink]="['/edit-atelier', atelier.id]" class="btn btn-warning me-2">Modifier</a>
+      <a routerLink="/list-atelier" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+  </div>
+</div>

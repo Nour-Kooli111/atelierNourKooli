@@ -1,0 +1,43 @@
+
+
+<div class="container mt-4">
+  <h2 class="mb-3">📋 Liste des Ateliers — <small class="text-muted">Nour Kooli</small></h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <a routerLink="/add-atelier" class="btn btn-primary mb-3">+ Ajouter un Atelier</a>
+
+  <table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Email Formateur</th>
+        <th>Nbr Participants</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let atelier of ateliers">
+        <td>{{ atelier.id }}</td>
+        <td>{{ atelier.nom }}</td>
+        <td>{{ atelier.emailFormateur }}</td>
+        <td>{{ atelier.nbrParticipant }}</td>
+        <td>
+          <span class="badge" [ngClass]="atelier.status ? 'bg-success' : 'bg-secondary'">
+            {{ atelier.status ? 'Actif' : 'Inactif' }}
+          </span>
+        </td>
+        <td>
+          <a [routerLink]="['/detail-atelier', atelier.id]" class="btn btn-info btn-sm me-1">Détail</a>
+          <a [routerLink]="['/edit-atelier', atelier.id]" class="btn btn-warning btn-sm me-1">Modifier</a>
+          <button (click)="deleteAtelier(atelier.id!)" class="btn btn-danger btn-sm">Supprimer</button>
+        </td>
+      </tr>
+      <tr *ngIf="ateliers.length === 0">
+        <td colspan="6" class="text-center">Aucun atelier trouvé.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
