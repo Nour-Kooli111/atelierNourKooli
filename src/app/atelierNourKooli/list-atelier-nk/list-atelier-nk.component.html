@@ -1,43 +1,46 @@
-
-
-<div class="container mt-4">
-  <h2 class="mb-3">📋 Liste des Ateliers — <small class="text-muted">Nour Kooli</small></h2>
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">📋 Liste des Ateliers — <small class="text-muted">Nour Kooli</small></h2>
 
   <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
 
-  <a routerLink="/add-atelier" class="btn btn-primary mb-3">+ Ajouter un Atelier</a>
+  <div class="d-flex justify-content-end mb-4">
+    <a routerLink="/add-atelier" class="btn btn-primary btn-lg">
+      <i class="bi bi-plus-circle"></i> Ajouter un Atelier
+    </a>
+  </div>
 
-  <table class="table table-bordered table-striped table-hover">
-    <thead class="table-dark">
-      <tr>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Email Formateur</th>
-        <th>Nbr Participants</th>
-        <th>Statut</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let atelier of ateliers">
-        <td>{{ atelier.id }}</td>
-        <td>{{ atelier.nom }}</td>
-        <td>{{ atelier.emailFormateur }}</td>
-        <td>{{ atelier.nbrParticipant }}</td>
-        <td>
-          <span class="badge" [ngClass]="atelier.status ? 'bg-success' : 'bg-secondary'">
-            {{ atelier.status ? 'Actif' : 'Inactif' }}
-          </span>
-        </td>
-        <td>
-          <a [routerLink]="['/detail-atelier', atelier.id]" class="btn btn-info btn-sm me-1">Détail</a>
-          <a [routerLink]="['/edit-atelier', atelier.id]" class="btn btn-warning btn-sm me-1">Modifier</a>
-          <button (click)="deleteAtelier(atelier.id!)" class="btn btn-danger btn-sm">Supprimer</button>
-        </td>
-      </tr>
-      <tr *ngIf="ateliers.length === 0">
-        <td colspan="6" class="text-center">Aucun atelier trouvé.</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="row g-4">
+    <div *ngFor="let atelier of ateliers" class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ atelier.nom }}</h5>
+          <p class="mb-1"><strong>ID:</strong> {{ atelier.id }}</p>
+          <p class="mb-1"><strong>Email Formateur:</strong> {{ atelier.emailFormateur }}</p>
+          <p class="mb-1"><strong>Participants:</strong> {{ atelier.nbrParticipant }}</p>
+          <p class="mb-3">
+            <span class="badge" [ngClass]="atelier.status ? 'bg-success' : 'bg-secondary'">
+              {{ atelier.status ? 'Actif' : 'Inactif' }}
+            </span>
+          </p>
+          <div class="mt-auto d-flex justify-content-between">
+            <a [routerLink]="['/detail-atelier', atelier.id]" class="btn btn-info btn-sm">
+              <i class="bi bi-eye"></i> Détail
+            </a>
+            <a [routerLink]="['/edit-atelier', atelier.id]" class="btn btn-warning btn-sm">
+              <i class="bi bi-pencil-square"></i> Modifier
+            </a>
+            <button (click)="deleteAtelier(atelier.id!)" class="btn btn-danger btn-sm">
+              <i class="bi bi-trash"></i> Supprimer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="ateliers.length === 0" class="col-12">
+      <div class="alert alert-info text-center">
+        Aucun atelier trouvé.
+      </div>
+    </div>
+  </div>
 </div>

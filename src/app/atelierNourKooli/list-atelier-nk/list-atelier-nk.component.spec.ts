@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ListAtelierNKComponent } from './list-atelier-nk.component';
+import { ListAtelierNkComponent } from './list-atelier-nk.component';
 
 describe('ListAtelierNKComponent', () => {
-  let component: ListAtelierNKComponent;
-  let fixture: ComponentFixture<ListAtelierNKComponent>;
+  let component: ListAtelierNkComponent;
+  let fixture: ComponentFixture<ListAtelierNkComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ListAtelierNKComponent]
+      imports: [ListAtelierNkComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ListAtelierNKComponent);
+    fixture = TestBed.createComponent(ListAtelierNkComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
